@@ -12,6 +12,7 @@ import Halftone from "@/components/Halftone";
 import { GOOGLE_PROFILE_URL, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "@/data/googleReviews";
 // Photo parts cropped from the old homepage banners (no banner text on them).
 // Imported, not served from /public, because new /public files 404 on Hostinger.
+import tshirtsPhoto from "@/assets/products/tshirts-front-back.jpg";
 import neonPhoto from "@/assets/hero/neon-signs.jpg";
 import boardsPhoto from "@/assets/hero/3d-boards.jpg";
 import flexPhoto from "@/assets/hero/flex-printing.jpg";
@@ -45,8 +46,8 @@ const slides: Slide[] = [
     title: "Your logo on",
     highlight: "quality T-shirts",
     text: "Printed and embroidered shirts for brands, teams, events and uniforms. Bulk orders welcome.",
-    image: "/images/categories/custom-tshirts.png",
-    alt: "White T-shirt printed with the Ramdan Flex Printers logo",
+    image: tshirtsPhoto,
+    alt: "Front and back of a white T-shirt printed with the Ramdan Flex Printers logo",
     whatsappMessage: "Hi, I'd like a quote for custom T-shirts.",
     link: { label: "View T-shirts", href: "/categories/custom-t-shirts" },
     inks: [INK.magenta, INK.yellow],

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
 import { brandFont, INK } from "@/lib/brand";
 import { NAV } from "@/lib/navigation";
-import { type Category, categoryProducts, getCategoryBySlug, getCategoryImage } from "@/data/categoryProducts";
+import { type Category, categoryProducts, getCategoryBySlug, getCategoryImage, getCategoryWideImage } from "@/data/categoryProducts";
 import { getCategorySeo } from "@/data/categorySeo";
 import Halftone from "@/components/Halftone";
 import InkStripe from "@/components/InkStripe";
@@ -154,7 +154,7 @@ function FeaturedCategory({ category: c }: { category: Category }) {
       <div className="grid overflow-hidden rounded-2xl bg-[#FAF8F5] lg:grid-cols-2">
         <Link href={href} className="group relative block aspect-[4/3] overflow-hidden bg-neutral-100">
           <Image
-            src={getCategoryImage(c.slug)}
+            src={getCategoryWideImage(c.slug)}
             alt={c.name}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"

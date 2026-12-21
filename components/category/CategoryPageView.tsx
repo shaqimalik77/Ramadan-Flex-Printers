@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, ChevronDown, FileCheck, Star, Truck } from "lucide-react";
 import { brandFont, INK } from "@/lib/brand";
 import { relatedCategorySlugs } from "@/lib/navigation";
-import { type Category, getCategoryBySlug, getCategoryImage, hasOwnPhoto } from "@/data/categoryProducts";
+import { type Category, getCategoryBySlug, getCategoryImage, getCategoryWideImage, hasOwnPhoto } from "@/data/categoryProducts";
 import { getProductBySlug } from "@/data/productDetails";
 import { getCategorySeo } from "@/data/categorySeo";
 import { GOOGLE_PROFILE_URL, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "@/data/googleReviews";
@@ -103,7 +103,7 @@ export default function CategoryPageView({ category }: { category: Category }) {
               </ul>
             </div>
             <PhotoFrame
-              src={getCategoryImage(category.slug)}
+              src={getCategoryWideImage(category.slug)}
               alt={`${customName} printed by Ramdan Flex Printers`}
               inks={inks}
               priority

@@ -1,4 +1,10 @@
 import categoriesJson from "./categoryProducts.json";
+// Photos from the owner. Imported, not placed in /public, because files newly
+// added to /public return 404 on Hostinger.
+import tshirtsFrontBack from "@/assets/products/tshirts-front-back.jpg";
+import tshirtFront from "@/assets/products/tshirt-front.jpg";
+import tshirtBack from "@/assets/products/tshirt-back.jpg";
+import tshirtHoodieCaps from "@/assets/products/tshirt-hoodie-caps.jpg";
 
 export interface Product {
   slug: string;
@@ -14,7 +20,21 @@ export interface Category {
   products: Product[];
 }
 
-export const categoryProducts: Category[] = categoriesJson as Category[];
+/**
+ * Product photos by product slug. They win over the image in
+ * categoryProducts.json, which the admin panel rewrites.
+ */
+const productPhotos: Record<string, string> = {
+  "printed-cotton-t-shirts": tshirtFront.src,
+  "corporate-branded-t-shirts": tshirtBack.src,
+};
+
+export const categoryProducts: Category[] = (categoriesJson as Category[]).map((category) => ({
+  ...category,
+  products: category.products.map((p) =>
+    productPhotos[p.slug] ? { ...p, image: productPhotos[p.slug] } : p
+  ),
+}));
 
 export function getCategoryBySlug(slug: string): Category | undefined {
   return categoryProducts.find((category) => category.slug === slug);
@@ -23,7 +43,6 @@ export function getCategoryBySlug(slug: string): Category | undefined {
 // A few category images in /public/images/categories don't match the slug.
 const categoryImageOverrides: Record<string, string> = {
   "label-hang-tags": "label-and-hang-tags.png",
-  "custom-t-shirts": "custom-tshirts.png",
   "stand-up-pouches": "standup-pouches.png",
   "thank-you-cards": "thankyou-cards.png",
   // TEMPORARY: these categories have no photos of their own yet, so they
@@ -35,7 +54,17 @@ const categoryImageOverrides: Record<string, string> = {
 
 /** Cover image for a category card. */
 export function getCategoryImage(slug: string): string {
+  if (slug === "custom-t-shirts") return tshirtHoodieCaps.src;
   return `/images/categories/${categoryImageOverrides[slug] ?? `${slug}.png`}`;
+}
+
+/**
+ * Photo for wide (4:3 or wider) frames such as the category page's hero. Only
+ * T-shirts have a separate one: front and back side by side, which would be
+ * cut through the middle in the square cards.
+ */
+export function getCategoryWideImage(slug: string): string {
+  return slug === "custom-t-shirts" ? tshirtsFrontBack.src : getCategoryImage(slug);
 }
 
 /**

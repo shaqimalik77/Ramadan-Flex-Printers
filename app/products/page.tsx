@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { brandFont, INK } from "@/lib/brand";
-import { categoryProducts, getCategoryImage, hasOwnPhoto } from "@/data/categoryProducts";
+import { categoryProducts, hasOwnPhoto } from "@/data/categoryProducts";
 import { categoryTier, sortCategories } from "@/lib/navigation";
 import { getProductBySlug } from "@/data/productDetails";
 import Halftone from "@/components/Halftone";
@@ -24,17 +24,11 @@ export const metadata: Metadata = pageMeta({
 export default function ProductsPage() {
   const categories = sortCategories(categoryProducts);
   const items: FinderItem[] = categories.flatMap((c) =>
-    c.products.map((p, i) => ({
+    c.products.map((p) => ({
       slug: p.slug,
       title: p.title,
       description: p.shortDescription,
-      // No T-shirt has a photo of its own yet, so the first one shows the
-      // category photo; otherwise the page would open with text cards only.
-      image: hasOwnPhoto(p, c)
-        ? p.image
-        : c.slug === "custom-t-shirts" && i === 0
-          ? getCategoryImage(c.slug)
-          : undefined,
+      image: hasOwnPhoto(p, c) ? p.image : undefined,
       hasDetails: Boolean(getProductBySlug(p.slug)),
       categorySlug: c.slug,
       categoryName: c.name,
