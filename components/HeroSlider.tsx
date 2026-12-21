@@ -40,20 +40,8 @@ interface Slide {
 
 const slides: Slide[] = [
   {
-    tab: "All printing",
-    eyebrow: "Printing & packaging company in Lahore",
-    title: "Print that makes your brand",
-    highlight: "stand out",
-    text: "Custom boxes, stickers, business cards, tags, wedding cards, neon signs and flex printing. Made in Lahore, delivered across Pakistan.",
-    image: "/images/categories/promotional-products.png",
-    alt: "Branded business cards, bags, mugs, stickers and pouches printed by Ramdan Flex Printers",
-    whatsappMessage: siteConfig.whatsappDefaultMessage,
-    link: { label: "Browse products", href: "/categories" },
-    inks: [INK.cyan, INK.magenta],
-  },
-  {
     tab: "T-shirts",
-    eyebrow: "Custom T-shirts",
+    eyebrow: "T-shirt printing & packaging company in Lahore",
     title: "Your logo on",
     highlight: "quality T-shirts",
     text: "Printed and embroidered shirts for brands, teams, events and uniforms. Bulk orders welcome.",
@@ -62,6 +50,18 @@ const slides: Slide[] = [
     whatsappMessage: "Hi, I'd like a quote for custom T-shirts.",
     link: { label: "View T-shirts", href: "/categories/custom-t-shirts" },
     inks: [INK.magenta, INK.yellow],
+  },
+  {
+    tab: "Packaging",
+    eyebrow: "Custom packaging",
+    title: "Boxes and bags with",
+    highlight: "your brand on them",
+    text: "Mailer boxes, rigid drawer boxes, pouches, shopping bags and courier flyers, printed with your logo.",
+    image: "/images/categories/ecommerce-boxes.png",
+    alt: "Printed mailer boxes in several colours and brand designs",
+    whatsappMessage: "Hi, I'd like a quote for custom packaging.",
+    link: { label: "View packaging boxes", href: "/categories/ecommerce-boxes" },
+    inks: [INK.cyan, INK.magenta],
   },
   {
     tab: "Neon signs",
@@ -110,6 +110,18 @@ const slides: Slide[] = [
     whatsappMessage: "Hi, I'd like a quote for offset printing.",
     link: { label: "View business cards", href: "/categories/business-cards" },
     inks: [INK.yellow, INK.cyan],
+  },
+  {
+    tab: "All printing",
+    eyebrow: "Printing & packaging company in Lahore",
+    title: "Print that makes your brand",
+    highlight: "stand out",
+    text: "T-shirts, custom boxes, stickers, business cards, tags, wedding cards, neon signs and flex printing. Made in Lahore, delivered across Pakistan.",
+    image: "/images/categories/promotional-products.png",
+    alt: "Branded business cards, bags, mugs, stickers and pouches printed by Ramdan Flex Printers",
+    whatsappMessage: siteConfig.whatsappDefaultMessage,
+    link: { label: "Browse products", href: "/categories" },
+    inks: [INK.cyan, INK.magenta],
   },
 ];
 

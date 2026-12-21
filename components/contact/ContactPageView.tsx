@@ -2,6 +2,7 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { brandFont, INK } from "@/lib/brand";
 import { categoryProducts } from "@/data/categoryProducts";
+import { sortCategories } from "@/lib/navigation";
 import { GOOGLE_PROFILE_URL, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "@/data/googleReviews";
 import Halftone from "@/components/Halftone";
 import InkStripe from "@/components/InkStripe";
@@ -119,7 +120,7 @@ export default function ContactPageView() {
       <section className="py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
           <Reveal>
-            <ContactWhatsAppForm categories={categoryProducts.map((c) => c.name)} />
+            <ContactWhatsAppForm categories={sortCategories(categoryProducts).map((c) => c.name)} />
           </Reveal>
           <Reveal delay={100} className="space-y-4">
             <div className="rounded-2xl bg-[#FAF8F5] p-6 sm:p-8">

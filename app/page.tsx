@@ -5,7 +5,7 @@ import NewHome from "@/components/NewHome";
 const meta = pageMeta({
   title: "Ramdan Flex Printers | Printing & Packaging in Lahore",
   description:
-    "Custom boxes, stickers, business cards, hang tags, wedding cards and flex printing in Lahore. Delivery across Pakistan. Get a free quote on WhatsApp.",
+    "Custom T-shirts, boxes, stickers, business cards, wedding cards and flex printing in Lahore. Delivery across Pakistan. Get a free quote on WhatsApp.",
   path: "/",
 });
 

@@ -7,11 +7,11 @@ import InkStripe from "@/components/InkStripe";
 import ramdanLogo from "@/assets/brand/ramdan-logo.png";
 
 const productLinks = [
+  { label: "Custom T-Shirts", href: "/categories/custom-t-shirts" },
   { label: "Packaging Boxes", href: "/categories/ecommerce-boxes" },
   { label: "Stickers", href: "/categories/stickers" },
   { label: "Business Cards", href: "/categories/business-cards" },
   { label: "Wedding Cards", href: "/categories/wedding-cards" },
-  { label: "Custom T-Shirts", href: "/categories/custom-t-shirts" },
   { label: "Neon Signs", href: "/categories/neon-signs" },
 ];
 

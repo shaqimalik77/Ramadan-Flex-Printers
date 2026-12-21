@@ -48,8 +48,8 @@ const YELLOW_TEXT = "#E0A800"; // yellow ink is too light for icons/text on whit
 /**
  * Bento grid of popular products. Taglines only list product types that
  * exist in data/categoryProducts.json for that category.
- * Layout (desktop, 4 columns): 1 big tile (2x2), 4 small, 1 wide (2x1), 2 small.
- * Big: ecommerce boxes. Wide: T-shirts.
+ * Layout (desktop, 4 columns): 1 big tile (2x2), 1 wide (2x1), 6 small.
+ * Order is the business priority: T-shirts (big), packaging, then the rest.
  */
 const featured: {
   slug: string;
@@ -61,9 +61,24 @@ const featured: {
   position?: string;
 }[] = [
   {
+    slug: "custom-t-shirts",
+    tagline: "Printed, DTF and embroidered shirts",
+    size: "big",
+  },
+  {
     slug: "ecommerce-boxes",
     tagline: "Mailer, kraft and rigid boxes with your logo",
-    size: "big",
+    size: "wide",
+  },
+  {
+    slug: "hard-drawer-boxes",
+    tagline: "Rigid drawer boxes for gifts and jewellery",
+    size: "small",
+  },
+  {
+    slug: "label-hang-tags",
+    tagline: "Kraft, woven and printed tags for clothing",
+    size: "small",
   },
   {
     slug: "stickers",
@@ -76,35 +91,17 @@ const featured: {
     size: "small",
   },
   {
+    slug: "wedding-cards",
+    tagline: "Foil, laser-cut, acrylic and boxed sets",
+    size: "small",
+  },
+  {
     slug: "neon-signs",
     tagline: "Custom LED neon in any text, logo or colour",
     size: "small",
     // The colourful neon wall from the old banner (the category image is
     // just our own logo in neon).
     image: neonPhoto,
-  },
-  {
-    slug: "wedding-cards",
-    tagline: "Foil, laser-cut, acrylic and boxed sets",
-    size: "small",
-  },
-  {
-    slug: "custom-t-shirts",
-    tagline: "Printed, DTF and embroidered shirts",
-    size: "wide",
-    // Wide crop across the chest, so the printed logo sits in the middle and
-    // the label in the corner doesn't cover it.
-    position: "center 56%",
-  },
-  {
-    slug: "hard-drawer-boxes",
-    tagline: "Rigid drawer boxes for gifts and jewellery",
-    size: "small",
-  },
-  {
-    slug: "label-hang-tags",
-    tagline: "Kraft, woven and printed tags for clothing",
-    size: "small",
   },
 ];
 
@@ -130,6 +127,7 @@ const industries = [
     color: INK.magenta,
     title: "Clothing brands",
     slugs: [
+      "custom-t-shirts",
       "label-hang-tags",
       "fabric-tags",
       "ziplock-frosted-bags",

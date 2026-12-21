@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-const popular = ["ecommerce-boxes", "business-cards", "stickers", "custom-t-shirts", "wedding-cards", "neon-signs"];
+const popular = ["custom-t-shirts", "ecommerce-boxes", "business-cards", "stickers", "wedding-cards", "neon-signs"];
 
 /** Branded 404 page with a way forward. */
 export default function NotFound() {

@@ -48,8 +48,13 @@ export default function AboutPageView() {
       text: "Orders go by courier to your door, in Lahore or any other city.",
     },
   ];
-  // Menu groups, with Stickers (a top-level menu link) added to cards & tags.
-  const groups = NAV.filter((g) => g.items?.length).map((g) =>
+  // Menu groups, with the top-level links added: T-shirts first, Stickers
+  // under cards & tags.
+  const tshirts = {
+    label: "T-Shirts",
+    items: [{ label: "Custom T-Shirts", href: "/categories/custom-t-shirts" }],
+  };
+  const menuGroups = NAV.filter((g) => g.items?.length).map((g) =>
     g.label === "Cards & Tags"
       ? {
           ...g,
@@ -58,6 +63,7 @@ export default function AboutPageView() {
         }
       : g
   );
+  const groups = [tshirts, ...menuGroups];
 
   return (
     <main className={`${brandFont.className} bg-white text-neutral-900`}>
@@ -77,7 +83,7 @@ export default function AboutPageView() {
               </h1>
               <p className={`mt-5 max-w-xl ${TEXT.lead}`}>
                 {siteConfig.name} prints for shops, online brands, schools, clinics, events and families:
-                boxes and bags, cards and tags, stickers, apparel, gifts, signs and flex banners.
+                T-shirts, boxes and bags, cards and tags, stickers, gifts, signs and flex banners.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
                 <QuoteButton />
@@ -141,7 +147,7 @@ export default function AboutPageView() {
             title="What we print"
             subtitle={`${categoryProducts.length} categories, and we're happy to quote anything else you need.`}
           />
-          <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-5">
             {groups.map((g, i) => (
               <Reveal key={g.label} delay={i * 90} className="h-full">
                 <div className="h-full rounded-2xl border border-neutral-200 p-6">

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { brandFont, INK } from "@/lib/brand";
-import { categoryProducts, hasOwnPhoto } from "@/data/categoryProducts";
+import { categoryProducts, getCategoryImage, hasOwnPhoto } from "@/data/categoryProducts";
+import { categoryTier, sortCategories } from "@/lib/navigation";
 import { getProductBySlug } from "@/data/productDetails";
 import Halftone from "@/components/Halftone";
 import InkStripe from "@/components/InkStripe";
@@ -15,21 +16,29 @@ import { TEXT } from "@/lib/typography";
 export const metadata: Metadata = pageMeta({
   title: "All Printing & Packaging Products",
   description:
-    "Browse custom boxes, stickers, tags, cards, mugs, shirts and promotional products from Ramdan Flex Printers. Printed in Lahore, delivered across Pakistan.",
+    "Browse custom T-shirts, boxes, stickers, tags, cards, mugs and promotional products from Ramdan Flex Printers. Printed in Lahore, delivered across Pakistan.",
   path: "/products",
 });
 
 /** Every product, searchable and filterable by category. */
 export default function ProductsPage() {
-  const items: FinderItem[] = categoryProducts.flatMap((c) =>
-    c.products.map((p) => ({
+  const categories = sortCategories(categoryProducts);
+  const items: FinderItem[] = categories.flatMap((c) =>
+    c.products.map((p, i) => ({
       slug: p.slug,
       title: p.title,
       description: p.shortDescription,
-      image: hasOwnPhoto(p, c) ? p.image : undefined,
+      // No T-shirt has a photo of its own yet, so the first one shows the
+      // category photo; otherwise the page would open with text cards only.
+      image: hasOwnPhoto(p, c)
+        ? p.image
+        : c.slug === "custom-t-shirts" && i === 0
+          ? getCategoryImage(c.slug)
+          : undefined,
       hasDetails: Boolean(getProductBySlug(p.slug)),
       categorySlug: c.slug,
       categoryName: c.name,
+      tier: categoryTier(c.slug),
     }))
   );
 
@@ -60,7 +69,7 @@ export default function ProductsPage() {
 
       <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-5">
-          <ProductFinder items={items} categories={categoryProducts.map((c) => ({ slug: c.slug, name: c.name }))} />
+          <ProductFinder items={items} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
         </div>
       </section>
 

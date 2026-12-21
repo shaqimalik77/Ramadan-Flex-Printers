@@ -14,6 +14,8 @@ export interface FinderItem {
   hasDetails: boolean;
   categorySlug: string;
   categoryName: string;
+  /** Business priority: 0 T-shirts, 1 packaging, 2 the rest. */
+  tier: number;
 }
 
 /**
@@ -40,9 +42,12 @@ export default function ProductFinder({
     });
   }, [items, query, category]);
 
-  // Photo cards first, so the grid opens with pictures.
+  // T-shirts, packaging, then the rest; photo cards first within each.
   const sorted = useMemo(
-    () => [...results].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))),
+    () =>
+      [...results].sort(
+        (a, b) => a.tier - b.tier || Number(Boolean(b.image)) - Number(Boolean(a.image))
+      ),
     [results]
   );
 
@@ -55,7 +60,7 @@ export default function ProductFinder({
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search products, e.g. boxes, stickers, mugs…"
+          placeholder="Search products, e.g. t-shirts, boxes, mugs…"
           aria-label="Search products"
           className="h-14 w-full rounded-2xl border border-neutral-300 bg-white pl-12 pr-12 text-base outline-none placeholder:text-neutral-400 focus:border-neutral-900 [&::-webkit-search-cancel-button]:hidden"
         />

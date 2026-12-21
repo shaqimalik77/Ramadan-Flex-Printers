@@ -9,7 +9,7 @@ import Halftone from "@/components/Halftone";
 import InkStripe from "@/components/InkStripe";
 import Reveal from "@/components/Reveal";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
-import QuoteButton from "@/components/site/QuoteButton";
+import QuoteButton, { quoteMessage } from "@/components/site/QuoteButton";
 import Benefits from "@/components/site/Benefits";
 import HowToOrder from "@/components/site/HowToOrder";
 import ClosingCta from "@/components/site/ClosingCta";
@@ -17,7 +17,7 @@ import { TEXT } from "@/lib/typography";
 
 const GROUP_INKS = [INK.cyan, INK.magenta, "#E0A800", INK.key];
 
-/** The menu groups, with Stickers folded into the cards and tags group. */
+/** T-shirts first, then the menu groups, with Stickers folded into cards and tags. */
 function groups(): { title: string; categories: Category[] }[] {
   const out = NAV.filter((g) => g.items?.length).map((g) => ({
     title: g.label === "Cards & Tags" ? "Cards, tags & stickers" : g.label,
@@ -28,6 +28,8 @@ function groups(): { title: string; categories: Category[] }[] {
   const stickers = getCategoryBySlug("stickers");
   const cards = out.find((g) => g.title.startsWith("Cards"));
   if (stickers && cards) cards.categories.splice(1, 0, stickers);
+  const tshirts = getCategoryBySlug("custom-t-shirts");
+  if (tshirts) out.unshift({ title: "T-Shirts", categories: [tshirts] });
   // Any category missing from the menu still gets listed.
   const listed = new Set(out.flatMap((g) => g.categories.map((c) => c.slug)));
   const rest = categoryProducts.filter((c) => !listed.has(c.slug));
@@ -56,7 +58,7 @@ export default function CategoriesIndexView() {
               Everything we print
             </h1>
             <p className={`mt-5 max-w-2xl ${TEXT.lead}`}>
-              Packaging, cards, tags, stickers, apparel, gifts, signs and flex printing. Made in Lahore,
+              T-shirts, packaging, cards, tags, stickers, gifts, signs and flex printing. Made in Lahore,
               delivered across Pakistan.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -96,8 +98,13 @@ export default function CategoriesIndexView() {
                 <span className="h-2 w-8 rounded-full" style={{ background: GROUP_INKS[gi % GROUP_INKS.length] }} />
                 {g.title}
               </h2>
-              <span className="text-sm text-neutral-500">{g.categories.length} categories</span>
+              {g.categories.length > 1 && (
+                <span className="text-sm text-neutral-500">{g.categories.length} categories</span>
+              )}
             </Reveal>
+            {g.categories.length === 1 ? (
+              <FeaturedCategory category={g.categories[0]} />
+            ) : (
             <ul className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
               {g.categories.map((c, i) => (
                 <li key={c.slug}>
@@ -127,6 +134,7 @@ export default function CategoriesIndexView() {
                 </li>
               ))}
             </ul>
+            )}
           </div>
         </section>
       ))}
@@ -135,5 +143,48 @@ export default function CategoriesIndexView() {
       <HowToOrder />
       <ClosingCta title="Can't find what you need?" />
     </main>
+  );
+}
+
+/** One category across the full width: large photo, its products and a quote button. */
+function FeaturedCategory({ category: c }: { category: Category }) {
+  const href = `/categories/${c.slug}`;
+  return (
+    <Reveal className="mt-8">
+      <div className="grid overflow-hidden rounded-2xl bg-[#FAF8F5] lg:grid-cols-2">
+        <Link href={href} className="group relative block aspect-[4/3] overflow-hidden bg-neutral-100">
+          <Image
+            src={getCategoryImage(c.slug)}
+            alt={c.name}
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+        </Link>
+        <div className="flex flex-col justify-center p-6 sm:p-10">
+          <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{c.name}</h3>
+          <p className="mt-3 leading-relaxed text-neutral-600">{getCategorySeo(c.slug, c.name).description}</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {c.products.map((p) => (
+              <li
+                key={p.slug}
+                className="rounded-full border border-neutral-300 bg-white px-3 py-1 text-sm text-neutral-700"
+              >
+                {p.title}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Link
+              href={href}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-900 px-6 py-3.5 text-base font-medium text-white hover:bg-neutral-700"
+            >
+              View {c.name} <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <QuoteButton label="Get a quote" message={quoteMessage(c.name)} variant="outline" />
+          </div>
+        </div>
+      </div>
+    </Reveal>
   );
 }

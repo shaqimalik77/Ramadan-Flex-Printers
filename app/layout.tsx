@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | Ramdan Flex Printers",
   },
   description:
-    "Custom boxes, stickers, business cards, hang tags, wedding cards and flex printing in Lahore. Delivery across Pakistan. Get a free quote on WhatsApp.",
+    "Custom T-shirts, boxes, stickers, business cards, wedding cards and flex printing in Lahore. Delivery across Pakistan. Get a free quote on WhatsApp.",
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
