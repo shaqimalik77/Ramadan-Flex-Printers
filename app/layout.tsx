@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import NewHeader from "@/components/NewHeader";
 import NewFooter from "@/components/NewFooter";
@@ -9,14 +9,17 @@ import { siteConfig } from "@/lib/siteConfig";
 import { brandFont } from "@/lib/brand";
 import { SITE_URL, DEFAULT_OG_IMAGE, absoluteUrl, jsonLd } from "@/lib/seo";
 
-const geistSans = Geist({
+// Font files are in the repo, so builds don't depend on Google (see lib/brand.ts).
+const geistSans = localFont({
+  src: "../assets/fonts/geist-latin.woff2",
+  weight: "100 900",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "../assets/fonts/geist-mono-latin.woff2",
+  weight: "100 900",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {

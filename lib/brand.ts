@@ -1,4 +1,4 @@
-import { Figtree } from "next/font/google";
+import localFont from "next/font/local";
 
 /**
  * Design tokens for the redesign. The identity is built on the four
@@ -15,9 +15,13 @@ export const INK = {
 
 export const INK_ORDER = [INK.cyan, INK.magenta, INK.yellow, INK.key] as const;
 
-/** Light, friendly sans used by the redesign. */
-export const brandFont = Figtree({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+/**
+ * Light, friendly sans used by the redesign (Figtree, variable). The font file
+ * is in the repo because next/font/google downloads it on every build, and a
+ * bad response from Google made the Hostinger build fail.
+ */
+export const brandFont = localFont({
+  src: "../assets/fonts/figtree-latin.woff2",
+  weight: "300 900",
   display: "swap",
 });
